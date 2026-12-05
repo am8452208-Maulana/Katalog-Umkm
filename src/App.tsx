@@ -1,10 +1,17 @@
+
 import { merchants } from './data/merchants';
+import { products } from './data/products';
+
 import MerchantList from './components/MerchantList';
+import ProductList from './components/ProductList';
+
+import './App.css';
 
 function App() {
   return (
     <main className="app-container">
 
+      {/* BAGIAN HEADER */}
       <header className="hero-section">
         <div className="hero-content">
           <span className="hero-label">
@@ -29,6 +36,7 @@ function App() {
         </div>
       </header>
 
+      {/* BAGIAN DAFTAR MITRA */}
       <section className="directory-section">
         <div className="section-heading">
           <div>
@@ -47,6 +55,26 @@ function App() {
         <MerchantList merchants={merchants} />
       </section>
 
+      {/* BAGIAN DAFTAR PRODUK */}
+      <section className="directory-section">
+        <div className="section-heading">
+          <div>
+            <span className="section-label">
+              KATALOG PRODUK
+            </span>
+
+            <h2>Daftar Produk UMKM</h2>
+
+            <p>
+              Temukan berbagai produk unggulan dari mitra UMKM.
+            </p>
+          </div>
+        </div>
+
+        <ProductList products={products} />
+      </section>
+
+      {/* BAGIAN FOOTER */}
       <footer className="footer">
         <p>
           © 2026 Direktori Mitra UMKM.
