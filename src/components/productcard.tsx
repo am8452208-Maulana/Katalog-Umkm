@@ -1,7 +1,6 @@
 // src/components/ProductCard.tsx
 import type { Product } from "../types/product";
 import { formatRupiah } from "../utils/format";
-
 interface ProductCardProps {
     product: Product  
 }
@@ -31,6 +30,9 @@ function ProductCard({ product }: ProductCardProps) {
 
         <p>
          <small>UMKM: {product.merchant_name}</small>
+       </p>
+       <p className="product-sku">
+          <small>Kode SKU: {product.sku}</small>
        </p>
     </article>
  )
