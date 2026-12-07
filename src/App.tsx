@@ -1,15 +1,17 @@
 
 import { merchants } from './data/merchants';
 import { products } from './data/products';
-
 import MerchantList from './components/MerchantList';
 import ProductList from './components/ProductList';
+import ProductCounter from './components/ProductCounter';
 
 import './App.css';
 
 function App() {
   return (
     <main className="app-container">
+
+      <ProductCounter />
 
       {/* BAGIAN HEADER */}
       <header className="hero-section">
