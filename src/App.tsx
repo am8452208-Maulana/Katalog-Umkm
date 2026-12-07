@@ -4,6 +4,9 @@ import { products } from './data/products';
 import MerchantList from './components/MerchantList';
 import ProductList from './components/ProductList';
 import ProductCounter from './components/ProductCounter';
+import UserProfile from './components/UserProfile';
+import ContactForm from './components/ContactForm';
+import TodoList from './components/TodoList';
 
 import './App.css';
 
@@ -12,6 +15,9 @@ function App() {
     <main className="app-container">
 
       <ProductCounter />
+      <UserProfile />
+      <ContactForm />
+      <TodoList />
 
       {/* BAGIAN HEADER */}
       <header className="hero-section">
