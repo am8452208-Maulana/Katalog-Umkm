@@ -11,4 +11,4 @@ export interface Merchant {
   is_open: boolean;
   min_order: number;
   promo_text?: string;
-}
+} 
