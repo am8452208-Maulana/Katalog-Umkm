@@ -4,7 +4,7 @@ export const merchants: Merchant[] = [
   {
     id: 1,
     name: 'Sate Kambing',
-    city: 'jakarta',
+    city: 'Jakarta',
     tier: 'verified',
     rating: 4.8,
     is_open: true,
@@ -22,7 +22,7 @@ export const merchants: Merchant[] = [
   },
   {
     id: 3,
-    name: 'Kedai kopi ',
+    name: 'Kedai Kopi ',
     city: 'Serui',
     tier: 'reguler',
     rating: 3.8,

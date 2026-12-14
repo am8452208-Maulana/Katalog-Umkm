@@ -1,21 +1,30 @@
+
 import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+
+interface ContactFormValues {
+  firstName: string;
+  lastName: string;
+  email: string;
+}
 
 function ContactForm() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ContactFormValues>({
     firstName: '',
     lastName: '',
-    email: ''
+    email: '',
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prevFormData => ({
-      ...prevFormData, // Salin semua properti yang ada
-      [name]: value     // Timpa properti yang berubah
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log('Data yang disubmit:', formData);
     alert(`Terima kasih, ${formData.firstName}! Data Anda telah disubmit.`);
@@ -24,6 +33,7 @@ function ContactForm() {
   return (
     <form onSubmit={handleSubmit}>
       <h2>Formulir Kontak</h2>
+
       <div>
         <label>Nama Depan:</label>
         <input
@@ -33,6 +43,7 @@ function ContactForm() {
           onChange={handleChange}
         />
       </div>
+
       <div>
         <label>Nama Belakang:</label>
         <input
@@ -42,6 +53,7 @@ function ContactForm() {
           onChange={handleChange}
         />
       </div>
+
       <div>
         <label>Email:</label>
         <input
@@ -51,6 +63,7 @@ function ContactForm() {
           onChange={handleChange}
         />
       </div>
+
       <button type="submit">Submit</button>
       <p>Current Data: {JSON.stringify(formData)}</p>
     </form>

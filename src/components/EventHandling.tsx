@@ -1,4 +1,3 @@
-import React from 'react';
 
 function ButtonClicker() {
   const handleClick = () => {
@@ -16,11 +15,16 @@ function ButtonClicker() {
   return (
     <div>
       <h2>Event Handling Sederhana</h2>
+
       <button
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        style={{ padding: '10px 20px', fontSize: '1em', cursor: 'pointer' }}
+        style={{
+          padding: '10px 20px',
+          fontSize: '1em',
+          cursor: 'pointer',
+        }}
       >
         Klik atau Arahkan Mouse ke Saya
       </button>

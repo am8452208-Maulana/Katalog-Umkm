@@ -1,27 +1,41 @@
+
 import { useState, useEffect } from 'react';
 
+interface Todo {
+  userId: number;
+  id: number;
+  title: string;
+  completed: boolean;
+}
+
 function AsyncAwaitInEffect() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState<Todo[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     const fetchTodos = async () => {
       try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=5');
+        const response = await fetch(
+          'https://jsonplaceholder.typicode.com/todos?_limit=5'
+        );
+
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
-        const data = await response.json();
+
+        const data: Todo[] = await response.json();
         setTodos(data);
-      } catch (err) {
-        setError(err);
+      } catch (err: unknown) {
+        setError(
+          err instanceof Error ? err : new Error('Terjadi kesalahan')
+        );
       } finally {
         setLoading(false);
       }
     };
 
-    fetchTodos(); // Panggil fungsi async di dalam useEffect
+    void fetchTodos();
   }, []);
 
   if (loading) return <p>Memuat daftar tugas...</p>;
@@ -31,8 +45,13 @@ function AsyncAwaitInEffect() {
     <div>
       <h2>Daftar Tugas (Async/Await)</h2>
       <ul>
-        {todos.map(todo => (
-          <li key={todo.id} style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
+        {todos.map((todo) => (
+          <li
+            key={todo.id}
+            style={{
+              textDecoration: todo.completed ? 'line-through' : 'none',
+            }}
+          >
             {todo.title}
           </li>
         ))}

@@ -1,24 +1,51 @@
-// src/App.tsx
-import MerchantList from "./components/MerchantList";
-import ProductCounter from "./components/ProductCounter";
-import { merchants } from "./data/merchants";
-import ProductsPage from "./pages/ProductsPage";
+
+import { useState } from 'react';
+import MerchantForm from './components/MerchantForm';
+import MerchantList from './components/MerchantList';
+import { merchants as initialMerchants } from './data/merchants';
+import type { Merchant } from './types/merchant';
 
 function App() {
+  const [merchants, setMerchants] =
+    useState<Merchant[]>(initialMerchants);
+
+  // Menambahkan mitra baru secara immutable
+  const handleAddMerchant = (
+    newMerchant: Omit<Merchant, 'id'>
+  ) => {
+    const merchantWithId: Merchant = {
+      ...newMerchant,
+      id: Date.now(),
+    };
+
+    setMerchants((prev) => [...prev, merchantWithId]);
+  };
+
+  const openMerchants = merchants.filter(
+    (merchant) => merchant.is_open
+  ).length;
+
   return (
-    <main
-      style={{ maxWidth: "1000px", margin: "0 auto", padding: "24px 16px" }}
-    >
-      <header>
-        <h1>Mini Katalog UMKM</h1>
-        <p>Menampilkan produk pilihan lokal</p>
+    <main className="app-container">
+      <header className="hero-section">
+        <h1>Direktori Mitra UMKM</h1>
+        <p>
+          Temukan dan daftarkan mitra UMKM terbaik.
+        </p>
       </header>
 
-      <ProductsPage />
+      <MerchantForm onSubmitMerchant={handleAddMerchant} />
 
-      <MerchantList merchants={merchants} />
+      <section className="directory-section">
+        <h2>Daftar Mitra UMKM</h2>
 
-      <ProductCounter />
+        <p className="merchant-summary">
+          Menampilkan {merchants.length} mitra
+          ({openMerchants} sedang buka)
+        </p>
+
+        <MerchantList merchants={merchants} />
+      </section>
     </main>
   );
 }
