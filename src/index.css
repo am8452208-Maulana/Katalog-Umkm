@@ -8,16 +8,15 @@
 
 :root {
   font-family: 'Inter', sans-serif;
-  color: #e2e8f0;
-  background: #020617;
+  color: #000000;
+  background: #ffffff;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, #172554 0%, transparent 35%),
-    #020617;
+   white
 }
 
 .app-container {
