@@ -1,8 +1,9 @@
 // src/pages/ProductsPage.tsx
-import { useEffect, useState } from 'react'
-import type { Product } from '../types/product'
-import { getProducts } from '../API/product'
-import ProductList from '../components/ProductList'
+import { useEffect, useState } from "react";
+import { CreateProduct2, getProducts } from "../API/product";
+import ProductList from "../components/ProductList";
+import ProductForm from "../components/ProductForm";
+import type { CreateProductInput, Product } from "../types/product";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -41,6 +42,12 @@ export default function ProductsPage() {
     };
   }, []);
 
+  async function handleCreateProduct(input: CreateProductInput) {
+    // Kirim ke server, lalu tambahkan ke daftar tanpa reload
+    const newProduct = await CreateProduct2(input);
+    setProducts((currentProducts) => [...currentProducts, newProduct]);
+  }
+
   if (isLoading)
     return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
 
@@ -52,9 +59,19 @@ export default function ProductsPage() {
     );
 
   return (
-    <section>
-      <p>Menampilkan {products.length} produk dari server</p>
-      <ProductList products={products} />
+    <section className="products-section">
+      <ProductForm onSubmit={handleCreateProduct} />
+
+      <div className="products-catalog">
+        <div className="section-heading">
+          <div>
+            <h2>Katalog Produk UMKM</h2>
+            <p>Daftar produk terbaru yang tersedia dari server</p>
+          </div>
+          <span className="count-pill">{products.length} produk</span>
+        </div>
+        <ProductList products={products} />
+      </div>
     </section>
   );
 }
