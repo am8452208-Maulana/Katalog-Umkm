@@ -26,7 +26,7 @@ export default function MerchantList({ merchants }: MerchantListProps) {
       </div>
     );
   }
-
+``
   return (
     <section className="merchant-section">
       <div className="merchant-summary">
