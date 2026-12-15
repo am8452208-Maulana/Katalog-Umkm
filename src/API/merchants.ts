@@ -1,0 +1,14 @@
+import fetchJson from './http';
+import type { CreateMerchantInput, Merchant } from '../types/merchant';
+
+export function getMerchants(): Promise<Merchant[]> {
+  return fetchJson<Merchant[]>('/merchants');
+}
+
+export function createMerchant(input: CreateMerchantInput): Promise<Merchant> {
+  return fetchJson<Merchant>('/merchants', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: input,
+  });
+}

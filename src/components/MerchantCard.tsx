@@ -5,9 +5,15 @@ import RatingLabel from './RatingLabel';
 
 interface MerchantCardProps {
   merchant: Merchant;
+  isFavorite: boolean;
+  onToggleFavorite: (id: number) => void;
 }
 
-export default function MerchantCard({ merchant }: MerchantCardProps) {
+export default function MerchantCard({
+  merchant,
+  isFavorite,
+  onToggleFavorite,
+}: MerchantCardProps) {
   const tierLabel = {
     verified: 'Verified',
     unggulan: 'Unggulan',
@@ -24,15 +30,31 @@ export default function MerchantCard({ merchant }: MerchantCardProps) {
     <article
       className={`merchant-card ${
         !merchant.is_open ? 'merchant-closed' : ''
-      }`}
+      } ${isFavorite ? 'merchant-favorite' : ''}`}
     >
       <div className="merchant-top">
         <div className="merchant-icon">🏪</div>
 
-        <StatusBadge
-          label={merchant.is_open ? 'Buka' : 'Tutup'}
-          variant={merchant.is_open ? 'success' : 'danger'}
-        />
+        <div className="merchant-top-actions">
+          <StatusBadge
+            label={merchant.is_open ? 'Buka' : 'Tutup'}
+            variant={merchant.is_open ? 'success' : 'danger'}
+          />
+
+          <button
+            type="button"
+            className={`favorite-button ${isFavorite ? 'favorite-active' : ''}`}
+            onClick={() => onToggleFavorite(merchant.id)}
+            aria-pressed={isFavorite}
+            aria-label={
+              isFavorite
+                ? `Hapus ${merchant.name} dari favorit`
+                : `Tambahkan ${merchant.name} ke favorit`
+            }
+          >
+            {isFavorite ? '♥' : '♡'}
+          </button>
+        </div>
       </div>
 
       <div className="merchant-info">

@@ -52,8 +52,14 @@ export default function ProductsPage() {
     );
 
   return (
-    <section>
-      <p>Menampilkan {products.length} produk dari server</p>
+    <section className="products-section">
+      <div className="section-heading">
+        <div>
+          <h2>Katalog Produk</h2>
+          <p>Menampilkan {products.length} produk dari server</p>
+        </div>
+        <span className="count-pill">{products.length} produk</span>
+      </div>
       <ProductList products={products} />
     </section>
   );

@@ -1,26 +1,37 @@
 import { useState } from 'react';
+import type { FormEvent } from 'react';
+
+interface Todo {
+  id: number;
+  text: string;
+  completed: boolean;
+}
 
 function TodoList() {
-  const [todos, setTodos] = useState([
+  const [todos, setTodos] = useState<Todo[]>([
     { id: 1, text: 'Belajar React Hooks', completed: false },
     { id: 2, text: 'Membangun Aplikasi Todo', completed: false },
   ]);
   const [newTodoText, setNewTodoText] = useState('');
 
-  const addTodo = (e) => {
+  const addTodo = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (newTodoText.trim() === '') return;
 
-    const newTodo = {
-      id: todos.length + 1,
-      text: newTodoText,
-      completed: false,
-    };
-    setTodos(prevTodos => [...prevTodos, newTodo]); // Tambahkan todo baru
+    setTodos(prevTodos => {
+      // id = id terbesar + 1, supaya tidak bentrok setelah ada todo yang dihapus
+      const nextId = prevTodos.reduce((max, todo) => Math.max(max, todo.id), 0) + 1;
+      const newTodo: Todo = {
+        id: nextId,
+        text: newTodoText,
+        completed: false,
+      };
+      return [...prevTodos, newTodo]; // Tambahkan todo baru
+    });
     setNewTodoText('');
   };
 
-  const toggleTodo = (id) => {
+  const toggleTodo = (id: number) => {
     setTodos(prevTodos =>
       prevTodos.map(todo =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
@@ -28,7 +39,7 @@ function TodoList() {
     );
   };
 
-  const deleteTodo = (id) => {
+  const deleteTodo = (id: number) => {
     setTodos(prevTodos => prevTodos.filter(todo => todo.id !== id)); // Hapus todo
   };
 
