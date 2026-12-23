@@ -1,32 +1,18 @@
-import type { Merchant } from '../types/merchant';
-import MerchantCard from './MerchantCard';
+// src/components/MerchantList.tsx
+import type { Merchant } from '../types/merchant'
+import MerchantCard from './MerchantCard'
 
 interface MerchantListProps {
-  merchants: Merchant[];
+  merchants: Merchant[]
+  onDelete: (id: number) => void
 }
 
-export default function MerchantList({ merchants }: MerchantListProps) {
-  // Menghitung mitra yang sedang buka
-  const openMerchants = merchants.filter(
-    (merchant) => merchant.is_open
-  ).length;
-
-  // Mengurutkan toko buka terlebih dahulu
-  const sortedMerchants = [...merchants].sort(
-    (a, b) => Number(b.is_open) - Number(a.is_open)
-  );
-
-  // Menampilkan pesan jika belum ada mitra
+function MerchantList({ merchants, onDelete }: MerchantListProps) {
   if (merchants.length === 0) {
-    return (
-      <div className="empty-state">
-        <div className="empty-icon">🏪</div>
-        <h3>Belum Ada Mitra</h3>
-        <p>Belum ada mitra UMKM yang terdaftar.</p>
-      </div>
-    );
+    return <p>Belum ada mitra UMKM yang terdaftar.</p>
   }
 
+  const openCount = merchants.filter((merchant) => merchant.is_open).length
   return (
     <section className="merchant-section">
       <div className="section-heading">
@@ -40,14 +26,22 @@ export default function MerchantList({ merchants }: MerchantListProps) {
         <span className="count-pill">{openMerchants} toko buka</span>
       </div>
 
+  return (
+    <section>
+      <p>
+        Menampilkan {merchants.length} mitra ({openCount} sedang buka)
+      </p>
       <div className="merchant-list">
-        {sortedMerchants.map((merchant) => (
+        {merchants.map((merchant) => (
           <MerchantCard
             key={merchant.id}
             merchant={merchant}
+            onDelete={onDelete}
           />
         ))}
       </div>
     </section>
-  );
+  )
 }
+
+export default MerchantList

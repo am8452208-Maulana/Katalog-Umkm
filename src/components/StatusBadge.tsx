@@ -1,15 +1,10 @@
 interface StatusBadgeProps {
-  label: string;
-  variant: 'success' | 'warning' | 'danger' | 'neutral';
+  label: string
+  variant: 'success' | 'warning' | 'danger' | 'neutral'
 }
 
-export default function StatusBadge({
-  label,
-  variant,
-}: StatusBadgeProps) {
-  return (
-    <span className={`status-badge badge-${variant}`}>
-      {label}
-    </span>
-  );
+function StatusBadge({ label, variant }: StatusBadgeProps) {
+  return <span className={`status-badge badge-${variant}`}>{label}</span>
 }
+
+export default StatusBadge
