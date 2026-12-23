@@ -14,6 +14,20 @@ export async function getProducts(): Promise<Product[]> {
 }
 
 export async function createProduct(
+// src/api/products.ts
+import type { CreateProductInput, Product } from '../types/product'
+import request from './http'
+
+
+// Fungsi bersih dan terisolasi untuk mengambil daftar produk
+export function getProducts(): Promise<Product[]> {
+  return request<Product[]>({
+    method :"GET",
+    url:"/products",
+  })
+}
+
+export async function CreateProduct2(
   input: CreateProductInput,
 ): Promise<Product> {
   return await request<Product>({
@@ -43,4 +57,6 @@ export async function deleteProduct(id: number): Promise<void> {
     method: "DELETE",
     url: `/products/${id}`,
   });
+    }
+  })
 }

@@ -23,5 +23,18 @@ function ProductCounter(){
       </div>
     </div>
   )
+        <div className="counter-box">
+            <h3>Simulasi Jumlah Pesanan</h3>
+            <div className="counter-display">
+                <span>Jumlah Pesanan</span>
+                <strong>{quantity}</strong>
+            </div>
+            <div className="counter-controls">
+                <button type="button" className="btn-counter" onClick={handleDecrement}>-</button>
+                <button type="button" className="btn-counter" onClick={handleIncrement}>+</button>
+                <button type="button" className="btn-reset" onClick={handleReset}>Reset</button>
+            </div>
+        </div>
+     )
 }
 export default ProductCounter

@@ -13,6 +13,18 @@ function MerchantList({ merchants, onDelete }: MerchantListProps) {
   }
 
   const openCount = merchants.filter((merchant) => merchant.is_open).length
+  return (
+    <section className="merchant-section">
+      <div className="section-heading">
+        <div>
+          <h2>Mitra UMKM Pilihan</h2>
+          <p className="merchant-summary">
+            Menampilkan <strong>{merchants.length}</strong> mitra
+            {' '}(<strong>{openMerchants}</strong> sedang buka)
+          </p>
+        </div>
+        <span className="count-pill">{openMerchants} toko buka</span>
+      </div>
 
   return (
     <section>
