@@ -1,8 +1,8 @@
 // src/pages/ProductsPage.tsx
-import { useEffect, useState } from 'react'
-import type { Product } from '../types/product'
-import { getProducts } from '../API/product'
-import ProductList from '../components/ProductList'
+import { useEffect, useState } from 'react';
+import { getProducts } from '../API/product';
+import ProductList from '../components/ProductList';
+import type { Product } from '../types/product';
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -24,7 +24,7 @@ export default function ProductsPage() {
           setErrorMessage(
             error instanceof Error
               ? error.message
-              : "Terjadi kesalahan jaringan",
+              : 'Terjadi kesalahan jaringan',
           );
         }
       } finally {
@@ -34,26 +34,39 @@ export default function ProductsPage() {
       }
     }
 
-    loadData();
+    void loadData();
 
     return () => {
       ignore = true;
     };
   }, []);
 
-  if (isLoading)
-    return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
+  if (isLoading) {
+    return (
+      <p className="loading-state">Sedang memuat data katalog UMKM...</p>
+    );
+  }
 
-  if (errorMessage !== null)
+  if (errorMessage !== null) {
     return (
       <p role="alert" className="error-state">
         Gagal memuat produk: {errorMessage}
       </p>
     );
+  }
 
   return (
-    <section>
-      <p>Menampilkan {products.length} produk dari server</p>
+    <section className="products-section">
+      <div className="section-bar">
+        <div>
+          <h2>Daftar Produk UMKM</h2>
+          <p className="products-summary">
+            Menampilkan <strong>{products.length}</strong> produk dari server
+          </p>
+        </div>
+        <span className="count-pill">{products.length} produk</span>
+      </div>
+
       <ProductList products={products} />
     </section>
   );

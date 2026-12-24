@@ -1,56 +1,78 @@
-import { useState } from 'react';
+
+import { useState, type FormEvent } from "react";
+
+interface Todo {
+  id: number;
+  text: string;
+  completed: boolean;
+}
 
 function TodoList() {
-  const [todos, setTodos] = useState([
-    { id: 1, text: 'Belajar React Hooks', completed: false },
-    { id: 2, text: 'Membangun Aplikasi Todo', completed: false },
+  const [todos, setTodos] = useState<Todo[]>([
+    { id: 1, text: "Belajar React Hooks", completed: false },
+    { id: 2, text: "Membangun Aplikasi Todo", completed: false },
   ]);
-  const [newTodoText, setNewTodoText] = useState('');
 
-  const addTodo = (e) => {
+  const [input, setInput] = useState("");
+
+  const addTodo = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (newTodoText.trim() === '') return;
 
-    const newTodo = {
-      id: todos.length + 1,
-      text: newTodoText,
+    if (input.trim() === "") return;
+
+    const newTodo: Todo = {
+      id: Date.now(),
+      text: input,
       completed: false,
     };
-    setTodos(prevTodos => [...prevTodos, newTodo]); // Tambahkan todo baru
-    setNewTodoText('');
+
+    setTodos((prev) => [...prev, newTodo]);
+    setInput("");
   };
 
-  const toggleTodo = (id) => {
-    setTodos(prevTodos =>
-      prevTodos.map(todo =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+  const toggleTodo = (id: number) => {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id
+          ? { ...todo, completed: !todo.completed }
+          : todo
       )
     );
   };
 
-  const deleteTodo = (id) => {
-    setTodos(prevTodos => prevTodos.filter(todo => todo.id !== id)); // Hapus todo
+  const deleteTodo = (id: number) => {
+    setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
 
   return (
     <div>
-      <h2>Daftar Tugas</h2>
+      <h2>Todo List</h2>
+
       <form onSubmit={addTodo}>
         <input
           type="text"
-          value={newTodoText}
-          onChange={(e) => setNewTodoText(e.target.value)}
-          placeholder="Tambahkan tugas baru..."
+          placeholder="Tambah tugas..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
         />
+
         <button type="submit">Tambah</button>
       </form>
+
       <ul>
-        {todos.map(todo => (
-          <li key={todo.id} style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
-            <span onClick={() => toggleTodo(todo.id)} style={{ cursor: 'pointer' }}>
+        {todos.map((todo) => (
+          <li key={todo.id}>
+            <span
+              onClick={() => toggleTodo(todo.id)}
+              style={{
+                textDecoration: todo.completed ? "line-through" : "none",
+                cursor: "pointer",
+              }}
+            >
               {todo.text}
             </span>
-            <button onClick={() => deleteTodo(todo.id)} style={{ marginLeft: '10px' }}>
+
+            <button onClick={() => deleteTodo(todo.id)}>
               Hapus
             </button>
           </li>
