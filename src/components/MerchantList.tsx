@@ -29,11 +29,15 @@ export default function MerchantList({ merchants }: MerchantListProps) {
 
   return (
     <section className="merchant-section">
-      <div className="merchant-summary">
-        <p>
-          Menampilkan <strong>{merchants.length}</strong> mitra
-          {' '}(<strong>{openMerchants}</strong> sedang buka)
-        </p>
+      <div className="section-heading">
+        <div>
+          <h2>Mitra UMKM Pilihan</h2>
+          <p className="merchant-summary">
+            Menampilkan <strong>{merchants.length}</strong> mitra
+            {' '}(<strong>{openMerchants}</strong> sedang buka)
+          </p>
+        </div>
+        <span className="count-pill">{openMerchants} toko buka</span>
       </div>
 
       <div className="merchant-list">
